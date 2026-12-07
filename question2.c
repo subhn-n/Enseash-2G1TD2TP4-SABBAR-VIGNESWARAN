@@ -29,31 +29,33 @@ ssize_t readCommand(char *buffer)
 }
 
 
-void execCommand(char *command)
+int execCommand(char *command)
 {
-    pid_t pid;
-    pid = fork();
+  pid_t pid;
+  int status;
 
-    if (pid == -1)
+  pid = fork();
+
+  if (pid == -1)
     {
       perror("fork");
-      return;
+      return -1;
     }
-
 
     if (pid == 0)
     {
       execlp(command, command, (char *)NULL);
+
       perror("execlp");
       exit(EXIT_FAILURE);
     }
-    else
-    {
-        if (waitpid(pid, NULL, 0) == -1)
+    else{
+        if (waitpid(pid, &status, 0) == -1)
         {
-          perror("waitpid"); //wait for the last command to finish before reading a new one
-          
-          exit(EXIT_FAILURE);
+          perror("waitpid");
+          return -1;
         }
     }
+
+    return status;
 }

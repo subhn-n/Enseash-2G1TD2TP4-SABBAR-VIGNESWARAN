@@ -36,3 +36,10 @@ We compare the buffer with the string "exit". If they are the same, we leave the
 ![[images/q3.png]]
 
 
+## Question 4 :
+
+For this question, we modified the execCommand() function so it returns the status of the child process. To get this status, we replaced NULL with &status in the waitpid() function. Furthermore, we created a new function, displayPromptStatus(), to display the exit code or the signal number. We used snprintf() to build the string before displaying it with our writeMessage() function. In main.c, we initialized status to -1 since no command has been executed yet.
+
+![[images/q4.png|465]]
+
+## Question 5: 

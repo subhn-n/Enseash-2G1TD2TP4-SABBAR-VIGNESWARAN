@@ -3,20 +3,30 @@
 #include "question1.h"
 #include "question2.h"
 #include "question3.h"
+#include "question4.h"
+
 
 #define EXIT_COMMAND "exit"
+#define NO_STATUS -1
 
 int main(void)
 {
     displayWelcome();
     
     char buffer[BUFFER_SIZE];
+    int status = NO_STATUS;
 
     while (1)
     {
-        displayPrompt();
-        readCommand(buffer);
         
+        if (status == NO_STATUS)
+        {
+          displayPrompt();
+        }
+        else{
+          displayPromptStatus(status);
+        }
+         readCommand(buffer);
         
        if (strncmp(buffer, EXIT_COMMAND, BUFFER_SIZE) == 0)
         {
@@ -28,7 +38,7 @@ int main(void)
           continue; // for the issue of pressing only enter
         }
 
-        execCommand(buffer);
+          status = execCommand(buffer);
     }
     
     displayGoodbye();
