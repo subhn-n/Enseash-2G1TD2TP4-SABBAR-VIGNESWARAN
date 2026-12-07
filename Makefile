@@ -1,18 +1,21 @@
 CC = gcc
-CFLAGS = -Wall  -Wextra
+CFLAGS = -Wall -Wextra -Werror
 TARGET = enseash
-OBJ = main.o question1.o
+OBJ = main.o question1.o question2.o
 
 all: $(TARGET)
 
 $(TARGET): $(OBJ)
 	$(CC) $(OBJ) -o $(TARGET)
 
-main.o: main.c question1.h
+main.o: main.c question1.h question2.h
 	$(CC) $(CFLAGS) -c main.c -o main.o
 
 question1.o: question1.c question1.h
 	$(CC) $(CFLAGS) -c question1.c -o question1.o
+
+question2.o: question2.c question2.h
+	$(CC) $(CFLAGS) -c question2.c -o question2.o
 
 clean:
 	rm -f $(OBJ) $(TARGET)
