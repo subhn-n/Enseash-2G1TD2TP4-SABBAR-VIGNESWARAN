@@ -30,4 +30,9 @@ We can ask ourselves why read() doesn't stop reading while we are writing (when 
 
 ## Question 3 :
 
+We compare the buffer with the string "exit". If they are the same, we leave the loop and display "Bye bye...". Since we want to display this message every time we leave the loop, we put the displayGoodbye() function outside the loop.
+
+
+![[images/q3.png]]
+
 
