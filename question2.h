@@ -5,5 +5,5 @@
 
 #define BUFFER_SIZE 1024
 ssize_t readCommand(char *buffer);
-int execCommand(char *command);
+int execCommand(char *command, long *executionTime);
 #endif

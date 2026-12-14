@@ -3,7 +3,8 @@
 #include <stdlib.h>
 #include <sys/wait.h>
 #include "question2.h"
-
+#include <time.h>
+#include "question5.h"
 
 ssize_t readCommand(char *buffer)
 {
@@ -28,34 +29,49 @@ ssize_t readCommand(char *buffer)
     return ret;
 }
 
-
-int execCommand(char *command)
+int execCommand(char *command, long *executionTime)
 {
-  pid_t pid;
-  int status;
+    pid_t pid;
+    int status;
+    struct timespec start;
+    struct timespec end;
 
-  pid = fork();
-
-  if (pid == -1)
+    if (clock_gettime(CLOCK_MONOTONIC, &start) == -1)
     {
-      perror("fork");
-      return -1;
+        perror("clock_gettime");
+        return -1;
+    }
+
+    pid = fork();
+
+    if (pid == -1)
+    {
+        perror("fork");
+        return -1;
     }
 
     if (pid == 0)
     {
-      execlp(command, command, (char *)NULL);
-
-      perror("execlp");
-      exit(EXIT_FAILURE);
+        execlp(command, command, (char *)NULL);
+        perror("execlp");
+        _exit(EXIT_FAILURE);
     }
-    else{
+    else
+    {
         if (waitpid(pid, &status, 0) == -1)
         {
-          perror("waitpid");
-          return -1;
+            perror("waitpid");
+            return -1;
         }
     }
+
+    if (clock_gettime(CLOCK_MONOTONIC, &end) == -1)
+    {
+        perror("clock_gettime");
+        return -1;
+    }
+
+    *executionTime = calculateExecutionTime(start, end);
 
     return status;
 }

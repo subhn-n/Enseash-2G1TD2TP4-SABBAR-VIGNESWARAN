@@ -49,3 +49,13 @@ For this question, we modified the execCommand() function so it returns the stat
 
 
 ## Question 5: 
+
+For this question, we use the `clock_gettime()` function as suggested, which fills a `timespec` structure containing `tv_sec` and `tv_nsec` (the seconds and the remaining nanoseconds). We want to keep only the integer part of the duration in milliseconds.
+
+However, there was an issue while computing the execution time. We realized that when the difference in nanoseconds became negative, the result could be off by 1 ms. The issue is that in C, integer division truncates the result towards zero. So we fixed this issue by subtracting one second from the seconds and adding its equivalent in nanoseconds to the nanoseconds.
+
+To measure the execution time, in question2.c, in the execCommand function, we define the start just before `fork()` and the end right after `waitpid()` in the parent process. This gives us an approximation of the lifetime of the child process.
+
+Then, we modified `question4.c` to slightly change the prompt by adding the execution time to the displayed information. Thus, we added a new parameter to the `displayPromptStatus()` function.
+
+<img src="images/q5.png" width="472">

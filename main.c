@@ -15,6 +15,7 @@ int main(void)
     
     char buffer[BUFFER_SIZE];
     int status = NO_STATUS;
+    long executionTime = 0;
 
     while (1)
     {
@@ -24,7 +25,7 @@ int main(void)
           displayPrompt();
         }
         else{
-          displayPromptStatus(status);
+          displayPromptStatus(status,  executionTime);
         }
          readCommand(buffer);
         
@@ -38,11 +39,10 @@ int main(void)
           continue; // for the issue of pressing only enter
         }
 
-          status = execCommand(buffer);
+          status = execCommand(buffer,  &executionTime);
     }
     
     displayGoodbye();
-
     return EXIT_SUCCESS;
 
 }
