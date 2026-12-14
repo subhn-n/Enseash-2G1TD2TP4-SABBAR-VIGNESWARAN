@@ -59,3 +59,11 @@ To measure the execution time, in question2.c, in the execCommand function, we d
 Then, we modified `question4.c` to slightly change the prompt by adding the execution time to the displayed information. Thus, we added a new parameter to the `displayPromptStatus()` function.
 
 <img src="images/q5.png" width="472">
+
+## Question 6 :
+
+For this question, we created the `parseCommand()` function. The way this function works is quite simple. We go through the command entered in the shell, character by character. If there is a space or a tabulation, it means that we have reached the end of an argument. So we replace this character with `'\0'` to indicate the end of the previous argument, and we fill the `argv` array with the address of the next argument. We simply give it the address of the first character of each new argument. We also use the `newArgument` variable to avoid creating empty arguments when there are multiple consecutive spaces. At the end, we put a `NULL` pointer to indicate the end of the array.
+
+Now, we go back to `question2.c`, in the `execCommand()` function, and we obviously check whether there are too many arguments or no arguments at all. But most importantly, we replace `execlp()` with `execvp()` since we now give it the `argv` array instead of listing all the arguments individually.
+
+<img src="images/q6.png" width="472">

@@ -5,6 +5,8 @@
 #include "question2.h"
 #include <time.h>
 #include "question5.h"
+#include "question1.h"
+#include "question6.h"
 
 ssize_t readCommand(char *buffer)
 {
@@ -36,6 +38,21 @@ int execCommand(char *command, long *executionTime)
     struct timespec start;
     struct timespec end;
 
+    char *argv[MAX_ARGS];
+    int argc = parseCommand(command, argv);
+
+    if (argc == -1)
+    {
+        writeMessage("Too many arguments.\n");
+        return -1;
+    }
+
+    if (argc == 0)
+    {
+        return -1;
+    }
+
+
     if (clock_gettime(CLOCK_MONOTONIC, &start) == -1)
     {
         perror("clock_gettime");
@@ -52,9 +69,9 @@ int execCommand(char *command, long *executionTime)
 
     if (pid == 0)
     {
-        execlp(command, command, (char *)NULL);
+        execvp(argv[0], argv);
         perror("execlp");
-        _exit(EXIT_FAILURE);
+        exit(EXIT_FAILURE);
     }
     else
     {
@@ -72,6 +89,5 @@ int execCommand(char *command, long *executionTime)
     }
 
     *executionTime = calculateExecutionTime(start, end);
-
     return status;
 }
