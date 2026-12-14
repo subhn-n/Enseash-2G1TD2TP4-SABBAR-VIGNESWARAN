@@ -7,6 +7,8 @@
 #include "question5.h"
 #include "question1.h"
 #include "question6.h"
+#include "question7.h"
+
 
 ssize_t readCommand(char *buffer)
 {
@@ -69,6 +71,16 @@ int execCommand(char *command, long *executionTime)
 
     if (pid == 0)
     {
+      if (makeRedirections(argv)==-1 )
+	{
+	exit(EXIT_FAILURE);
+ 	 }
+	
+	if (argv[0]==NULL)
+	{
+	exit(EXIT_SUCCESS); 				// for instance, > fichier.txt is a valid command 
+	}
+  	
         execvp(argv[0], argv);
         perror("execlp");
         exit(EXIT_FAILURE);

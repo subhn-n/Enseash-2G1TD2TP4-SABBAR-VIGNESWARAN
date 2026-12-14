@@ -67,3 +67,26 @@ For this question, we created the `parseCommand()` function. The way this functi
 Now, we go back to `question2.c`, in the `execCommand()` function, and we obviously check whether there are too many arguments or no arguments at all. But most importantly, we replace `execlp()` with `execvp()` since we now give it the `argv` array instead of listing all the arguments individually.
 
 <img src="images/q6.png" width="472">
+
+
+## Question 7 :
+
+For this question, what we basically needed to do was to associate the standard output file descriptor with the targeted file, so that the program writes to this file instead of displaying its output in the terminal.
+
+We did the same thing for the standard input.
+
+To do so, we distinguish two cases depending on whether we have a `>` or a `<` in the command. In the first case, we want to write to a file instead of writing to the standard output (the terminal by default). In the second case, we want to read from a file instead of reading from the standard input (the keyboard by default).
+
+In both cases, we close the corresponding standard file descriptor and open the targeted file. Since `open()` automatically returns the smallest available file descriptor, the file will take the file descriptor we just closed (1 for the standard output or 0 for the standard input).
+
+The second goal of the `makeRedirections()` function is to keep only the useful arguments of the command, removing the redirection symbols (`>` and `<`) and their associated filenames, so that we can directly use the `argv` array in the `execvp()` function.
+
+Furthermore, since the standard output may have been redirected to a file, we need to use the standard error (`stderr`) to make sure that error messages are not written to the targeted output file.
+
+One question we asked ourselves was: since we changed the file descriptor associated with the standard output, how will we be able to display the next prompt? Will it be written to the targeted file instead of the terminal?
+
+The answer is that the redirection is performed in the child process, not in the parent process. The child process inherits the file descriptors of the parent process, but modifying its own file descriptor table does not affect the parent's table. Therefore, our shell can still display the next prompt in the terminal.
+
+<img src="images/q7.png" width="472">
+
+
